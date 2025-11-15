@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAVE BAUTISTA LESSON PLANNER</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom style for the Inter font */
+/* ... existing code ... -->
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        /* Style for the new dashboard cards */
+        .plan-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div id="app">
+        <!-- Header/Navigation -->
+        <header class="bg-white shadow-md sticky top-0 z-10">
+            <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Logo/Title -->
+                    <div class="flex-shrink-0 flex items-center">
+                        <svg class="h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" />
+                        </svg>
+                        <span class="ml-2 text-xl font-bold text-gray-800">RAVE BAUTISTA LESSON PLANNER</span>
+                    </div>
+                    
+                    <!-- Navigation Links -->
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-4">
+                        <a href="#" id="navLessonPlan" class="nav-link px-3 py-2 rounded-md text-sm font-medium" data-view="lessonPlan">Lesson Planner</a>
+                        <a href="#" id="navDll" class="nav-link px-3 py-2 rounded-md text-sm font-medium" data-view="dll">Daily Lesson Log (DLL)</a>
+                        <a href="#" id="navTos" class="nav-link px-3 py-2 rounded-md text-sm font-medium" data-view="tos">Table of Specs (TOS)</a>
+                    </div>
+
+                    <!-- Mobile Menu Button (Optional, for simplicity we'll focus on desktop/responsive) -->
+                    <!-- In a real app, you'd add JS to toggle this -->
+                    <div class="sm:hidden flex items-center">
+                         <span class="text-xs text-gray-500">Menu</span> <!-- Simplified mobile view -->
+                    </div>
+                </div>
+                <!-- Mobile-friendly links (simplified) -->
+                <div class="sm:hidden flex justify-around p-2 border-t">
+                    <a href="#" class="nav-link text-xs font-medium p-1" data-view="lessonPlan">Lesson Planner</a>
+                    <a href="#" class="nav-link text-xs font-medium p-1" data-view="dll">DLL</a>
+                    <a href="#" class="nav-link text-xs font-medium p-1" data-view="tos">TOS</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+
+            <!-- Lesson Plan Dashboard (NEW) -->
+            <section id="lessonPlanDashboard" class="generator-view hidden">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">AI Lesson Planning Dashboard</h2>
+                <p class="text-lg text-gray-700 mb-8">Select the curriculum, format, and topic below. Click on the card to open the AI Generator and start planning instantly!</p>
+
+                <!-- Plan Type Sections -->
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">MATATAG & K-12 Weekly</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="MATATAG WEEKLY LESSON PLANNER">
+                            <h4 class="text-lg font-bold text-blue-700">MATATAG WEEKLY LESSON PLANNER</h4>
+                        </div>
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="K-12 WEEKLY LESSON PLANNER">
+                            <h4 class="text-lg font-bold text-blue-700">K-12 WEEKLY LESSON PLANNER</h4>
+                        </div>
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="K-12 WEEKLY LESSON PLANNER (Filipino medium of instructions)">
+                            <h4 class="text-lg font-bold text-blue-700">K-12 WEEKLY LESSON PLANNER (Filipino)</h4>
+                        </div>
+                         <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="REVISED K-12 WEEKLY LESSON PLANNER">
+                            <h4 class="text-lg font-bold text-blue-700">REVISED K-12 WEEKLY LESSON PLANNER</h4>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">SHS, Daily & Multigrade</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="SHS Lesson Planner">
+                            <h4 class="text-lg font-bold text-green-700">SHS Lesson Planner</h4>
+                        </div>
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="SHS & K-12 DAILY (not weekly)">
+                            <h4 class="text-lg font-bold text-green-700">SHS & K-12 DAILY (not weekly)</h4>
+                        </div>
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="MULTIGRADE LESSON PLANNER">
+                            <h4 class="text-lg font-bold text-green-700">MULTIGRADE LESSON PLANNER</h4>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Detailed Lesson Planners (DLP)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="DETAILED LESSON PLANNER">
+                            <h4 class="text-lg font-bold text-purple-700">DETAILED LESSON PLANNER</h4>
+                        </div>
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="DETAILED K-12 FORMAT">
+                            <h4 class="text-lg font-bold text-purple-700">DETAILED K-12 FORMAT</h4>
+                        </div>
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="DETAILED MATATAG FORMAT">
+                            <h4 class="text-lg font-bold text-purple-700">DETAILED MATATAG FORMAT</h4>
+                        </div>
+                         <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="MATATAG DETAILED LESSON PLANNER WITH PMES COI INDICATOR">
+                            <h4 class="text-lg font-bold text-purple-700">MATATAG DLP (PMES COI)</h4>
+                        </div>
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="DETAILED K-12 FORMAT FOR CO WITH PMES COI INDICATORS">
+                            <h4 class="text-lg font-bold text-purple-700">DETAILED K-12 FOR CO (PMES COI)</h4>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Other Formats</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="4A's weekly">
+                            <h4 class="text-lg font-bold text-indigo-700">4A's weekly</h4>
+                        </div>
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="4A's DETAILED (1 DAY)">
+                            <h4 class="text-lg font-bold text-indigo-700">4A's DETAILED (1 DAY)</h4>
+                        </div>
+                        <div class="plan-card bg-white p-6 rounded-lg shadow-md cursor-pointer" data-plantype="7E's Lesson Planner">
+                            <h4 class="text-lg font-bold text-indigo-700">7E's Lesson Planner</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lesson Plan Generator (Now a sub-view) -->
+            <section id="lessonPlanGenerator" class="generator-view hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <button type="button" id="backToDashboardBtn" class="inline-flex items-center text-sm font-medium text-gray-600 hover:text-blue-600">
+                            <svg class="w-5 h-5 mr-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                            Back to Dashboard
+                        </button>
+                        <h2 id="lessonPlanTitle" class="text-2xl font-bold text-gray-900 mt-2">Lesson Plan Generator</h2>
+                    </div>
+                </div>
+                
+                <form id="lessonPlanForm" class="bg-white p-6 rounded-lg shadow-lg">
+                    <fieldset>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Left Column -->
+                            <div>
+                                <label for="lp_grade" class="block text-sm font-medium text-gray-700">Grade Level</label>
+                                <input type="text" id="lp_grade" name="gradeLevel" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Grade 10">
+                            </div>
+                            <div>
+                                <label for="lp_subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                                <input type="text" id="lp_subject" name="subject" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., English">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="lp_topic" class="block text-sm font-medium text-gray-700">Topic / Lesson Title</label>
+                                <input type="text" id="lp_topic" name="topic" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Introduction to Shakespeare's Sonnets">
+                            </div>
+                             <div>
+                                <label for="lp_duration" class="block text-sm font-medium text-gray-700">Duration</label>
+                                <input type="text" id="lp_duration" name="duration" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., 60 minutes">
+                            </div>
+                            <div>
+                                <label for="lp_materials" class="block text-sm font-medium text-gray-700">Materials / Resources</label>
+                                <input type="text" id="lp_materials" name="materials" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Whiteboard, markers, handouts">
+                            </div>
+                            <!-- Right Column -->
+                            <div class="md:col-span-2">
+                                <label for="lp_objectives" class="block text-sm font-medium text-gray-700">Learning Objectives</label>
+                                <textarea id="lp_objectives" name="objectives" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="List the objectives, one per line..."></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="lp_activities" class="block text-sm font-medium text-gray-700">Key Activities / Lesson Structure</label>
+                                <textarea id="lp_activities" name="activities" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="Briefly describe the flow, e.g., 1. Intro, 2. Group Activity, 3. Discussion..."></textarea>
+                            </div>
+                        </div>
+                        <div class="mt-6 text-right">
+                            <button type="submit" class="inline-flex justify-center rounded-md border border-transparent bg-blue-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                Generate Lesson Plan
+                            </button>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+
+            <!-- DLL Generator -->
+            <section id="dllGenerator" class="generator-view hidden">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Daily Lesson Log (DLL) Generator</h2>
+                <form id="dllForm" class="bg-white p-6 rounded-lg shadow-lg">
+                    <fieldset>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="dll_grade" class="block text-sm font-medium text-gray-700">Grade Level</label>
+                                <input type="text" id="dll_grade" name="gradeLevel" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Grade 7">
+                            </div>
+                            <div>
+                                <label for="dll_subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                                <input type="text" id="dll_subject" name="subject" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Filipino">
+                            </div>
+                             <div>
+                                <label for="dll_quarter" class="block text-sm font-medium text-gray-700">Quarter</label>
+                                <input type="text" id="dll_quarter" name="quarter" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., First Quarter">
+                            </div>
+                            <div>
+                                <label for="dll_week" class="block text-sm font-medium text-gray-700">Week</label>
+                                <input type="text" id="dll_week" name="week" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Week 3 (Oct 10-14)">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="dll_topic" class="block text-sm font-medium text-gray-700">Main Topic/Content for the Week</label>
+                                <input type="text" id="dll_topic" name="topic" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Ibong Adarna - Mga Tauhan">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="dll_competencies" class="block text-sm font-medium text-gray-700">Learning Competencies for the Week</label>
+                                <textarea id="dll_competencies" name="competencies" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="List the competencies from the curriculum guide..."></textarea>
+                            </div>
+                        </div>
+                        <div class="mt-6 text-right">
+                            <button type="submit" class="inline-flex justify-center rounded-md border border-transparent bg-blue-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                Generate DLL
+                            </button>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+
+            <!-- TOS Generator -->
+            <section id="tosGenerator" class="generator-view hidden">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Table of Specifications (TOS) Generator</h2>
+                <form id="tosForm" class="bg-white p-6 rounded-lg shadow-lg">
+                    <fieldset>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="tos_grade" class="block text-sm font-medium text-gray-700">Grade Level</label>
+                                <input type="text" id="tos_grade" name="gradeLevel" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Grade 9">
+                            </div>
+                            <div>
+                                <label for="tos_subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                                <input type="text" id="tos_subject" name="subject" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Araling Panlipunan">
+                            </div>
+                             <div>
+                                <label for="tos_period" class="block text-sm font-medium text-gray-700">Grading Period</label>
+                                <input type="text" id="tos_period" name="period" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Second Grading Period">
+                            </div>
+                             <div>
+                                <label for="tos_items" class="block text-sm font-medium text-gray-700">Total Number of Items</label>
+                                <input type="number" id="tos_items" name="itemCount" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., 50">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="tos_assessmentType" class="block text-sm font-medium text-gray-700">Type of Assessment</label>
+                                <input type="text" id="tos_assessmentType" name="assessmentType" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., Quarterly Exam, Unit Test">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="tos_topics" class="block text-sm font-medium text-gray-700">Topics &amp; Percentage/Weight</label>
+                                <textarea id="tos_topics" name="topics" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="List topics and their weight, e.g.,&#10;Topic A - Mga Salik ng Produksyon (40%)&#10;Topic B - Implasyon (60%)"></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="tos_competencies" class="block text-sm font-medium text-gray-700">Learning Competencies to Assess</label>
+                                <textarea id="tos_competencies" name="competencies" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="List the specific MELCs or competencies..."></textarea>
+                            </div>
+                             <div class="md:col-span-2">
+                                <label for="tos_cognitive" class="block text-sm font-medium text-gray-700">Cognitive Level Distribution (e.g., Bloom's)</label>
+                                <input type="text" id="tos_cognitive" name="cognitiveLevels" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="e.g., 60% Remembering, 30% Applying, 10% Creating">
+                            </div>
+                        </div>
+                        <div class="mt-6 text-right">
+                            <button type="submit" class="inline-flex justify-center rounded-md border border-transparent bg-blue-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                Generate TOS
+                            </button>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+
+            <!-- Output Section -->
+            <section id="outputWrapper" class="mt-8">
+                <!-- Loading Spinner -->
+                <div id="loadingSpinner" class="hidden flex justify-center items-center p-10">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+                    <span class="ml-4 text-gray-700">Generating, please wait...</span>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative" role="alert">
+                    <strong class="font-bold">Error:</strong>
+                    <span class="block sm:inline" id="errorText"></span>
+                </div>
+
+                <!-- Generated Output -->
+                <div id="outputContainer" class="hidden bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="flex justify-between items-center p-4 bg-gray-50 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-800">Generated Output</h3>
+                        <button id="copyButton" class="relative inline-flex items-center px-3 py-1.5 rounded-md border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:z-10 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
+                            <svg class="h-5 w-5 text-gray-500 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a2.25 2.25 0 01-2.25 2.25h-3a2.25 2.25 0 01-2.25-2.25V5.25c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V7.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                            </svg>
+                            <span id="copyButtonText">Copy to Clipboard</span>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <!-- Content will be injected here -->
+                        <!-- Using <pre> to respect whitespace and newlines from the AI -->
+                        <pre id="generatedOutput" class="text-sm text-gray-800 whitespace-pre-wrap break-words" style="font-family: 'Inter', sans-serif;"></pre>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript Module -->
+    <script type="module">
+        // --- Gemini API Configuration ---
+        const apiKey = ""; // Per instructions, leave empty.
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+        // --- DOM Element References ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const generatorViews = document.querySelectorAll('.generator-view');
+        
+        // Dashboard and Lesson Plan Form
+        const lessonPlanDashboard = document.getElementById('lessonPlanDashboard');
+        const planCards = document.querySelectorAll('.plan-card');
+        const lessonPlanGenerator = document.getElementById('lessonPlanGenerator');
+        const lessonPlanTitle = document.getElementById('lessonPlanTitle');
+        const backToDashboardBtn = document.getElementById('backToDashboardBtn');
+
+        // Forms
+        const lessonPlanForm = document.getElementById('lessonPlanForm');
+        const dllForm = document.getElementById('dllForm');
+        const tosForm = document.getElementById('tosForm');
+        
+        // Output Area
+        const outputWrapper = document.getElementById('outputWrapper');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const outputContainer = document.getElementById('outputContainer');
+        const generatedOutput = document.getElementById('generatedOutput');
+        const copyButton = document.getElementById('copyButton');
+        const copyButtonText = document.getElementById('copyButtonText');
+
+        // --- State ---
+        let currentView = 'lessonPlan'; // Default view is now the dashboard
+        let currentPlanType = 'DETAILED LESSON PLANNER'; // Default plan type
+        const activeClasses = ['bg-blue-600', 'text-white'];
+        const inactiveClasses = ['text-gray-600', 'hover:bg-gray-100', 'hover:text-gray-800'];
+
+        // --- Core Functions ---
+
+        /**
+         * Initializes the application, sets up event listeners.
+         */
+        function initApp() {
+            // Navigation listener
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const viewName = e.target.dataset.view;
+                    if (viewName) {
+                        showView(viewName);
+                    }
+                });
+            });
+
+            // Dashboard card listeners
+            planCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const planType = card.dataset.plantype;
+                    showLessonPlanForm(planType);
+                });
+            });
+
+            // Back to Dashboard listener
+            backToDashboardBtn.addEventListener('click', () => {
+                showView('lessonPlan'); // Go back to the main 'lessonPlan' view (the dashboard)
+            });
+
+            // Form submission listeners
+            lessonPlanForm.addEventListener('submit', handleFormSubmit);
+            dllForm.addEventListener('submit', handleFormSubmit);
+            tosForm.addEventListener('submit', handleFormSubmit);
+
+            // Copy button listener
+            copyButton.addEventListener('click', copyToClipboard);
+
+            // Show initial view
+            showView(currentView);
+        }
+
+        /**
+         * Shows the selected generator view and hides others.
+         * @param {string} viewName - The name of the view to show ('lessonPlan', 'dll', 'tos').
+         */
+        function showView(viewName) {
+            currentView = viewName;
+            
+            // Hide all views
+            generatorViews.forEach(view => view.classList.add('hidden'));
+            
+            // Update nav link styles
+            navLinks.forEach(link => {
+                link.classList.remove(...activeClasses);
+                link.classList.add(...inactiveClasses);
+                if (link.dataset.view === viewName) {
+                    link.classList.add(...activeClasses);
+                    link.classList.remove(...inactiveClasses);
+                }
+            });
+
+            // Show the selected view
+            let activeView;
+            if (viewName === 'lessonPlan') {
+                // 'lessonPlan' view is now the dashboard
+                activeView = lessonPlanDashboard;
+            } else {
+                activeView = document.getElementById(`${viewName}Generator`);
+            }
+            
+            if (activeView) {
+                activeView.classList.remove('hidden');
+            }
+            
+            // Clear previous output
+            clearOutput();
+        }
+
+        /**
+         * Hides dashboard and shows the lesson plan form for a specific plan type.
+         * @param {string} planType - The selected plan type (e.g., "MATATAG WEEKLY").
+         */
+        function showLessonPlanForm(planType) {
+            currentPlanType = planType; // Store the selected plan type
+            
+            // Hide dashboard, show form
+            lessonPlanDashboard.classList.add('hidden');
+            lessonPlanGenerator.classList.remove('hidden');
+            
+            // Update the title of the form
+            lessonPlanTitle.textContent = `Generator: ${planType}`;
+            
+            // Clear any old output
+            clearOutput();
+        }
+
+
+        /**
+         * Handles the submission of any generator form.
+         * @param {Event} event - The form submit event.
+         */
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            // Set loading state
+            setLoading(true);
+            clearOutput();
+
+            // --- Prompt Engineering ---
+            let systemPrompt = "You are an expert educator and curriculum designer, specializing in creating high-quality, structured documents compliant with educational standards (like DepEd in the Philippines).";
+            let userQuery = "";
+
+            try {
+                if (form.id === 'lessonPlanForm') {
+                    // Use the globally stored 'currentPlanType' to build the prompt
+                    userQuery = `
+                        Generate a lesson plan using the specific format: "${currentPlanType}".
+                        
+                        Please be detailed and comprehensive, ensuring all required sections for that format are included.
+                        Base the content on the following details:
+
+                        - Grade Level: ${data.gradeLevel}
+                        - Subject: ${data.subject}
+                        - Topic: ${data.topic}
+                        - Duration: ${data.duration}
+                        - Materials: ${data.materials}
+                        - Learning Objectives: \n${data.objectives}
+                        - Key Activities/Structure: ${data.activities}
+                    `;
+                } else if (form.id === 'dllForm') {
+                    userQuery = `
+                        Generate a Daily Lesson Log (DLL) for a full week (Monday to Friday) based on the following details.
+                        Format it as a table with columns: Day (e.g., Monday, Tuesday...), Objectives, Content Standards, Performance Standards, Learning Competencies, Procedure (brief outline), Remarks, and Reflection.
+
+                        Details:
+                        - Grade Level: ${data.gradeLevel}
+                        - Subject: ${data.subject}
+                        - Quarter: ${data.quarter}
+                        - Week: ${data.week}
+                        - Main Topic/Content: ${data.topic}
+                        - Learning Competencies for the week: \n${data.competencies}
+                    `;
+                } else if (form.id === 'tosForm') {
+                    userQuery = `
+                        Generate a Table of Specifications (TOS) for an assessment.
+                        Format it as a table with columns: Topic/Content Area, Learning Competencies, Cognitive Level (e.g., Remembering, Understanding, Applying, Analyzing, Evaluating, Creating), Number of Items, and Item Placement (e.g., 1-5).
+                        Calculate the number of items for each topic based on the provided percentages. Ensure the total number of items matches the requested total. Distribute items across cognitive levels as specified.
+
+                        Details:
+                        - Grade Level: ${data.gradeLevel}
+                        - Subject: ${data.subject}
+                        - Grading Period: ${data.period}
+                        - Type of Assessment: ${data.assessmentType}
+                        - Total Number of Items: ${data.itemCount}
+                        - Topics and Percentage/Weight: \n${data.topics}
+                        - Learning Competencies to Assess: \n${data.competencies}
+                        - Cognitive Level Distribution: ${data.cognitiveLevels}
+                    `;
+                }
+
+                // Call the API
+                const result = await generateContent(systemPrompt, userQuery);
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (text) {
+                    generatedOutput.textContent = text;
+                    outputContainer.classList.remove('hidden');
+                } else {
+                    showError("The API returned an empty response. Please try refining your inputs.");
+                }
+
+            } catch (error) {
+                console.error('Error generating content:', error);
+                showError(error.message || "An unknown error occurred. Please check the console.");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        /**
+         * Calls the Gemini API with exponential backoff.
+         * @param {string} systemPrompt - The system instruction for the model.
+         * @param {string} userQuery - The user's query.
+         */
+        async function generateContent(systemPrompt, userQuery) {
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            // Use the fetchWithBackoff helper
+            return fetchWithBackoff(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        }
+
+        /**
+         * A fetch wrapper with exponential backoff.
+         * @param {string} url - The URL to fetch.
+         * @param {object} options - The fetch options.
+         * @param {number} retries - Number of retries left.
+         * @param {number} delay - Current delay in ms.
+         */
+        async function fetchWithBackoff(url, options, retries = 5, delay = 1000) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    // Throw an error to be caught by the retry logic
+                    const errorData = await response.json();
+                    throw new Error(`API Error (${response.status}): ${errorData.error?.message || response.statusText}`);
+                }
+                return await response.json();
+            } catch (error) {
+                if (retries > 0) {
+                    // Do not log retry attempts to console
+                    await new Promise(res => setTimeout(res, delay));
+                    return fetchWithBackoff(url, options, retries - 1, delay * 2);
+                } else {
+                    // All retries failed, throw the last error
+                    throw error;
+                }
+            }
+        }
+        
+        // --- UI Helper Functions ---
+
+        /**
+         * Sets the loading state for the UI.
+         * @param {boolean} isLoading - True to show loading, false to hide.
+         */
+        function setLoading(isLoading) {
+            if (isLoading) {
+                loadingSpinner.classList.remove('hidden');
+            } else {
+                loadingSpinner.classList.add('hidden');
+            }
+            
+            // Disable/enable all forms
+            document.querySelectorAll('form fieldset').forEach(fs => {
+                fs.disabled = isLoading;
+            });
+        }
+
+        /**
+         * Clears all output and error messages.
+         */
+        function clearOutput() {
+            outputContainer.classList.add('hidden');
+            generatedOutput.textContent = '';
+            errorMessage.classList.add('hidden');
+            errorText.textContent = '';
+        }
+
+        /**
+         * Shows an error message in the UI.
+         * @param {string} message - The error message to display.
+         */
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.classList.remove('hidden');
+        }
+
+        /**
+         * Copies the generated text to the clipboard.
+         */
+        function copyToClipboard() {
+            const textToCopy = generatedOutput.textContent;
+            
+            // Use the document.execCommand method for iframe compatibility
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            tempTextarea.style.position = 'absolute';
+            tempTextarea.style.left = '-9999px';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            
+            try {
+                document.execCommand('copy');
+                // Show "Copied!" feedback
+                copyButtonText.textContent = 'Copied!';
+                copyButton.classList.add('text-green-600');
+                
+                setTimeout(() => {
+                    copyButtonText.textContent = 'Copy to Clipboard';
+                    copyButton.classList.remove('text-green-600');
+                }, 2000);
+
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+                // Show "Failed!" feedback
+                copyButtonText.textContent = 'Copy Failed';
+                copyButton.classList.add('text-red-600');
+                
+                setTimeout(() => {
+                    copyButtonText.textContent = 'Copy to Clipboard';
+                    copyButton.classList.remove('text-red-600');
+                }, 2000);
+            }
+            
+            document.body.removeChild(tempTextarea);
+        }
+
+        // --- Start the App ---
+        document.addEventListener('DOMContentLoaded', initApp);
+
+    </script>
+</body>
+</html>
